@@ -78,6 +78,22 @@ Context/params:
 
 # Entities
 
+## 0 Soldier (user)
+Represents the main User of the system.
+### Attribute: Name - PK
+** TBD: system should not allow the same-sounded names, fail on creation for 'already exists'
+*** this would cause next constraints:
+**** ... actually not much, as this userId is always caseless-unique, it's just a string from back-end perspective
+**** ... user name resolution takes place only on initial front-end command pre-processing
+### Lifetime scenarios
+* create new user
+** 'New user reporting in'
+* delete the user
+** 'Reporting resignation'
+
+Status machine:
+(Create) -> <Active> -> (Retire)
+
 ## 0 Task
 Can be Routine occurrence (TBD: give it a name), or Assignment. Has status (issued/'in progress'/done/cancelled)
 Belongs to single specific 'doer', who has to perform the task
